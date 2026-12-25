@@ -20,13 +20,22 @@ Crumb 是面包屑。它住在你自己的 Linux 服务器上，悄悄接进你�
 ### 新机器安装（三步）
 
 1. 去本仓库右侧 **[Releases](https://github.com/theoeveropen-star/crumb/releases)** 下载 **`Crumb-Brain-v1-beta5.zip`**。
-2. 传到你的 Linux 服务器解压，进入目录跑这一条命令：
+2. 传到你的 Linux 服务器解压（干净 Ubuntu 24.04 没装 `unzip` 时直接用自带 Python：`python3 -m zipfile -e Crumb-Brain-v1-beta5.zip Crumb-Brain-v1-beta5`），进入目录跑这一条命令：
 
 ```sh
 sudo bash install/setup.sh
 ```
 
-3. 一口气问完、自己装好、自动跑六步检查，看见「六步全部通过」就成了。
+> **全新 Ubuntu 24.04 头一回跑多半会先停在体检，列出缺 `python3-pip`、`Node.js 20+`、`acl`、`sqlite3` 并直接退出，这是正常的——体检停下来时还没往机器里装进任何东西。** 系统软件那条 `apt` 命令和 `Node.js 22` 两样都要补齐，直接复制跑完这两条：
+>
+> ```sh
+> sudo apt update && sudo apt install -y python3-pip python3-venv acl sqlite3 curl unzip
+> curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
+> ```
+>
+> 补完再跑同一条 `sudo bash install/setup.sh` 就会顺利往下走。
+
+3. 一口气问完、自己装好、自动跑六步检查，看到「六步全部通过」就成了。
 
 怕敲命令行也没事，把包里的 `docs/让ClaudeCode带着装.md` 丢给你的 Claude Code，让它一步步带着你装（只有钥匙和域名要你自己填）。装好以后还可以先打开包里的离线网页 **`docs/小猪带你逛Crumb.html`**（或直接看本仓库里的 [小猪带你逛Crumb.pdf](小猪带你逛Crumb.pdf)），由小猪带你把 **34 只** 常用工具和每个开关一条一条逛明白。
 
